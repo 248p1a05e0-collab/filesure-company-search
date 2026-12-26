@@ -4,7 +4,7 @@ A single-page company register search: type a name, an earlier name, or a compan
 number and get the matching companies back. Built as the FileSure take-home
 project from `careers.filesure.in/project`.
 
-Live page: **LIVE_URL_PLACEHOLDER**
+Live page: **https://248p1a05e0-collab.github.io/filesure-company-search/**
 
 No build step, no framework, no network calls. The page is three files of plain
 HTML, CSS and JavaScript plus one JSON file holding the register, so it runs
