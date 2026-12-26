@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company search · FileSure</title>
+<meta name="description" content="Search 600 Indian companies by name, former name or company number. Filter by state and status.">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c66'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h12' stroke='%23fbf8f3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to search</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">FileSure</span>
+    </a>
+    <span class="topbar__divider" aria-hidden="true"></span>
+    <span class="topbar__label">Company search</span>
+    <span class="topbar__spacer"></span>
+    <span class="topbar__meta" id="register-count">600 companies</span>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero">
+    <h1 class="hero__title">Find a company in the register</h1>
+    <p class="hero__sub">Search by registered name, an earlier name, or the 21-character company number. Spelling does not have to be exact.</p>
+
+    <form class="search" role="search" id="search-form" autocomplete="off">
+      <label class="sr-only" for="q">Search companies</label>
+      <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="q" name="q" class="search__input" type="search" placeholder="Try “Chandika”, “Everline Foods”, or U63241UP2023PTC100000"
+             role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-describedby="search-help" maxlength="120">
+      <button type="button" class="search__clear" id="clear" hidden aria-label="Clear search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </form>
+    <p class="search__help" id="search-help">Old names are searched too. A company that changed its name still appears.</p>
+
+    <div class="examples" id="examples">
+      <span class="examples__label">Try</span>
+      <button type="button" class="chip" data-q="Chandika">Chandika</button>
+      <button type="button" class="chip" data-q="Everline Foods">an old name</button>
+      <button type="button" class="chip" data-q="Bluepeak Infra">Bluepeak</button>
+      <button type="button" class="chip" data-q="U26441RJ1988PLC100137">a company number</button>
+      <button type="button" class="chip chip--error" data-q="Quilon Agro">a misspelling</button>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <aside class="filters" aria-label="Filters">
+      <div class="filter">
+        <label class="filter__label" for="state">State</label>
+        <div class="select">
+          <select id="state">
+            <option value="">All states</option>
+          </select>
+          <svg class="select__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <fieldset class="filter filter--status">
+        <legend class="filter__label">Status</legend>
+        <div class="segmented" id="status">
+          <button type="button" class="segmented__item is-on" data-status="" aria-pressed="true">All</button>
+          <button type="button" class="segmented__item" data-status="Active" aria-pressed="false">Active</button>
+          <button type="button" class="segmented__item" data-status="Amalgamated" aria-pressed="false">Amalgamated</button>
+          <button type="button" class="segmented__item" data-status="Strike Off" aria-pressed="false">Strike Off</button>
+          <button type="button" class="segmented__item" data-status="Under Liquidation" aria-pressed="false">Liquidation</button>
+        </div>
+      </fieldset>
+
+      <button type="button" class="reset" id="reset" hidden>Reset filters</button>
+    </aside>
+
+    <section class="results" aria-label="Results">
+      <div class="results__head">
+        <p class="results__count" id="count" aria-live="polite">600 companies</p>
+        <p class="results__hint" id="active-filters"></p>
+      </div>
+
+      <ol class="cards" id="results"></ol>
+
+      <div class="state" id="state-empty" hidden>
+        <h2 class="state__title">Start with a name, an old name, or a number</h2>
+        <p class="state__body">Every company in the register is here: 600 of them, across 10 states. Search above, or pick a state to browse.</p>
+        <button type="button" class="browse" id="browse-all">Browse all 600 companies</button>
+        <ul class="state__list">
+          <li>The registered name is the safest search: <em>Chandika Textiles</em>.</li>
+          <li>If a company was renamed, the earlier name works too.</li>
+          <li>The company number is the exact match, 21 characters.</li>
+        </ul>
+      </div>
+
+      <div class="state state--warn" id="state-nomatch" hidden>
+        <h2 class="state__title" id="nomatch-title">No company matches that</h2>
+        <p class="state__body" id="nomatch-body">Check the spelling, or try fewer words.</p>
+        <div class="state__suggest" id="nomatch-suggest" hidden>
+          <p class="state__suggest-label">Closest in the register</p>
+          <div class="state__chips" id="nomatch-chips"></div>
+        </div>
+        <button type="button" class="browse" id="browse-all">Browse all 600 companies</button>
+        <ul class="state__list">
+          <li>Drop the last word: “Chandika Textiles” instead of “Chandika Textiles Private Limited”.</li>
+          <li>Search a part of the company number, such as <em>U63241</em>.</li>
+          <li>Old names are included, so a renamed company still appears.</li>
+        </ul>
+        <button type="button" class="reset reset--inline" id="reset-nomatch">Clear search and filters</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet__backdrop" data-close></div>
+  <article class="sheet__panel" role="document">
+    <button type="button" class="sheet__close" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="sheet__eyebrow" id="sheet-eyebrow">Company</p>
+    <h2 class="sheet__title" id="sheet-title"></h2>
+    <p class="sheet__former" id="sheet-former" hidden></p>
+    <dl class="facts" id="sheet-facts"></dl>
+    <p class="sheet__note">Source: company register extract supplied with this project. 600 companies, fictional.</p>
+  </article>
+</div>
+
+<footer class="foot">
+  <p>Search runs entirely in your browser. No request leaves the page.</p>
+</footer>
+
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
