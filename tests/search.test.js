@@ -33,7 +33,12 @@ test('exact name finds the company', () => {
 });
 
 test('partial name finds the company', () => {
-  assert.ok(top('Chandika').includes('Chandika Textiles Private Limited'));
+  // 20 companies share the word "Chandika", so they tie on score and the order
+  // among them is the page's tie-break, not relevance. A partial word must
+  // return the company somewhere in the matches, not first.
+  const hits = top('Chandika', 50);
+  assert.ok(hits.includes('Chandika Textiles Private Limited'), `got ${hits.length} hits`);
+  assert.ok(hits.every(n => n.includes('Chandika')), 'a partial word must not pull in other names');
 });
 
 test('misspelling still finds the company', () => {
